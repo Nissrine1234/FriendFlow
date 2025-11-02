@@ -8,7 +8,8 @@ use App\Http\Controllers\{
     PostController,
     FriendController,
     InvitationController,
-    MessageController
+    MessageController,
+    LocationController
 
 };
 
@@ -69,4 +70,13 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 
     
+});
+
+// Phone Location Tracking API Routes
+Route::prefix('tracking')->group(function () {
+    Route::post('/generate-code', [LocationController::class, 'generateCode']);
+    Route::post('/locations', [LocationController::class, 'store']);
+    Route::get('/locations/{trackingCode}', [LocationController::class, 'show']);
+    Route::get('/locations/{trackingCode}/history', [LocationController::class, 'history']);
+    Route::get('/active', [LocationController::class, 'active']);
 });
